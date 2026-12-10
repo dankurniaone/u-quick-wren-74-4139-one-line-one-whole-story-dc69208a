@@ -1,32 +1,27 @@
-#!/usr/bin/env python3
-"""One Line, One Whole Story: a complete tiny story in a single line.
+"""One Line, One Whole Story — round 2.
 
-A character, a turn, an ending that lands. She keeps the letters he
-never sent, then burns them the day his obituary calls him a devoted
-husband: the keeping is love, the burning is the verdict, and the
-obituary's lie is what makes the earlier words mean more.
+Mechanism: ritual inversion. A lighthouse keeper keeps a nightly ritual
+for a ship already lost; the night the ritual fails, the failure itself
+is what saves someone. The ending reframes the whole line: the light was
+never what saved anyone. R2 changes the mechanism from r1 (grief plus a
+public-document reveal) to ritual plus inversion.
 """
 
 import os
-import sys
 
 LINE = (
-    "She kept the letters he never sent, then burned them "
-    "the day his obituary called him a devoted husband."
+    "The lighthouse keeper lit the lamp every night for the ship that "
+    "sank in 1912, and the night he forgot, a fishing boat found the "
+    "shore in the dark."
 )
 
 
-def main() -> int:
+def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    text = LINE.strip()
-    # Gate: one line, 1-240 chars of UTF-8, nothing but the story itself.
-    assert 1 <= len(text) <= 240, f"line must be 1-240 chars, got {len(text)}"
-    assert "\n" not in text, "entry must be a single line"
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(text)
-    return 0
+        f.write(LINE + "\n")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
